@@ -1,0 +1,39 @@
+version: "3.9"
+
+networks:
+  nodevault-net:
+    driver: bridge
+
+volumes:
+  nodevault-mongo-data:
+
+services:
+  mongodb:
+    image: mongo:6.0   # Official MongoDB image
+    container_name: nodevault-mongo
+    restart: unless-stopped
+    env_file:
+      - .env.mongo
+    volumes:
+      - nodevault-mongo-data:/data/db
+    networks:
+      - nodevault-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile   # Your backend Dockerfile
+    image: scdproject25-backend
+    container_name: nodevault-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PORT}:3000"
+    networks:
+      - nodevault-net
+    depends_on:
+      - mongodb
+    stdin_open: true
+    tty: true
+

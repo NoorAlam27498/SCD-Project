@@ -1,0 +1,86 @@
+###############################################
+# NODE / BACKEND
+###############################################
+
+# Node dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime files
+*.pid
+*.seed
+*.pid.lock
+
+# Build output (if ever added)
+dist/
+build/
+
+
+###############################################
+# ENVIRONMENT VARIABLES
+###############################################
+
+# Sensitive environment files
+.env
+.env.*
+.env.mongo
+.env.local
+*.env
+
+
+###############################################
+# DOCKER
+###############################################
+
+# Docker Compose override files
+docker-compose.override.yml
+
+# Local Docker artifacts
+*.bak
+*.tmp
+
+# Local MongoDB data (if created outside Docker)
+data/
+mongo-data/
+mongodb/
+db/
+
+
+###############################################
+# OPERATING SYSTEM / EDITOR FILES
+###############################################
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDE folders
+.vscode/
+.idea/
+
+# Swap files
+*.swp
+*.swo
+
+
+###############################################
+# PROJECT SPECIFIC (FROM YOUR REPO)
+###############################################
+
+# Backup folder
+/backups/
+
+# Exported data
+export.txt
+
+# Local SQLite or DB files
+*.db
+*.sqlite
+
